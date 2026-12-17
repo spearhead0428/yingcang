@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; script-src 'sha256-ecNDtAfX+b5oKnw2fGNTxqisM86+wlas6eht74vcW/w='; style-src 'sha256-rBIjxT21jKEv5yQmqh0j5ZNpbF0Z6CYj268UsGj/YtE='">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>映藏 · 云端收藏</title>
+<link rel="icon" href="data:image/png;base64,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"><style>*{box-sizing:border-box}
+:root{font:15px/1.65 "Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;background:#f5f7f5;color:#162e2b;--teal:#086957;--muted:#60746f;--line:#dee6e1}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+button,input,select,a{color:inherit;font:inherit}
+button,select,input{background:white;border-radius:11px;border:1px solid var(--line);padding:9px 14px;min-width:0}
+button,a,select{cursor:pointer}
+button:hover,a:hover{color:var(--teal);border-color:#88bfb2}
+:focus-visible{outline:3px solid #6cbdac;outline-offset:2px}
+button:disabled{opacity:.65}
+a{color:var(--teal);text-decoration:none}
+header,.top,.filters,nav,.actions,.title,header strong{display:flex;align-items:center;gap:12px}
+header,main{max-width:1260px;margin:auto;padding:0 5vw}
+header{height:86px}
+header strong{font-size:22px;letter-spacing:2px}
+header img{width:36px}
+header span{color:var(--muted);font-size:13px;border-left:1px solid #cbd6d0;padding-left:14px}
+.actions{margin-left:auto}
+.actions button{padding:6px 14px}
+p,small,#state,.meta{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+#gate{max-width:890px;margin:clamp(12px,8vh,115px) auto 60px;display:grid;grid-template-columns:1fr 1.06fr;background:white;border-radius:26px;box-shadow:0 14px 55px #1c3a3010;overflow:hidden}
+.art{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(145deg,#0a5149,#093932);padding:40px;color:#f3fff7;position:relative}
+.stamp{font-size:13px;letter-spacing:2px;color:#a6decb}
+.art p{margin-top:12px;color:#c9e3d8;line-height:1.85}
+h1{font-size:clamp(23px,3vw,29px);letter-spacing:.02em;line-height:1.4}
+h2{font-size:24px}
+.scene{height:210px;display:grid;place-items:center}
+.scene i{grid-area:1/1;width:188px;height:120px;background:#eab66b;border-radius:14px;transform:translate(-30px,-5px) rotate(-17deg);box-shadow:0 14px 30px #04261d40}
+.scene i:nth-child(2){background:#88cab3;transform:translate(21px,-9px) rotate(12deg)}
+.scene i:last-child{transform:translate(3px,8px) rotate(-3deg);border:7px solid #f4f9f1;background:radial-gradient(circle at 68% 30%,#f5d079 0 9%,transparent 9.5%),radial-gradient(ellipse 90% 85% at 8% 118%,#10483f 0 84%,transparent 85%),radial-gradient(ellipse 90% 85% at 95% 105%,#428e79 0 82%,transparent 83%),#d5e9de}
+.scene i:last-child:after{content:"";display:block;margin-left:14px;width:24px;height:34px;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);background:#c96139}
+form{padding:clamp(26px,4vw,50px)}
+form p{margin-top:3px}
+label{display:block;font-size:14px;font-weight:600;margin-top:20px}
+input{width:100%;font-weight:400}
+label input{display:block;margin-top:6px;padding:11px 13px}
+.primary{background:var(--teal);color:white;border:none;font-weight:600;display:inline-flex;justify-content:center;align-items:center;padding:12px 18px;border-radius:11px}
+.primary:hover{background:#055546;color:white}
+#enter{width:100%;margin:20px 0 10px}
+.help{font-size:13px;line-height:1.8}
+#msg:not(:empty){margin-top:12px;color:#a7432c;overflow-wrap:anywhere}
+#library{margin:26px auto 60px}
+.top{justify-content:space-between}
+#origin{margin-top:5px}
+#query{max-width:360px}
+.filters{padding:22px 0 12px}
+nav{gap:3px;background:#e5ede8;border-radius:13px;padding:4px;margin-right:auto}
+nav button{background:none;border:0;padding:6px 17px;font-weight:550}
+nav [aria-pressed=true]{color:var(--teal);background:white;box-shadow:0 2px 5px #193c3310}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,246px),1fr));gap:18px;margin-top:16px}
+.card{display:flex;text-align:left;flex-direction:column;border-radius:17px;overflow:hidden;padding:0 0 15px;box-shadow:0 3px 6px #18373204}
+.card strong,.meta,.snippet{margin:0 16px;overflow-wrap:anywhere}
+.card strong,.snippet{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card strong{font-size:17px;line-height:1.52;margin-block:9px}
+.snippet{white-space:pre-wrap;color:#526661;font-size:14px}
+.meta{font-size:13px;margin-top:15px;color:#157564}
+.card small{margin: auto 16px 0;padding-top:15px}
+.cover{display:grid;place-items:center;aspect-ratio:16/9;background:#e5eee9;color:#65887f;width:100%;overflow:hidden}
+.cover img{width:100%;height:100%;min-height:0;object-fit:cover}
+.card.shot{border-top:4px solid #65a58f}
+#more{display:block;margin:24px auto}
+dialog{border:0;border-radius:20px;width:min(94vw,740px);max-height:90dvh;padding:0;color:inherit}
+dialog::backdrop{background:#071c1ba3}
+.title{justify-content:space-between;position:sticky;top:0;padding:18px 24px;background:white;border-bottom:1px solid var(--line)}
+.title h2{font-size:19px;overflow-wrap:anywhere}
+#close{flex-shrink:0}
+#content{padding:22px;display:grid;gap:16px;overflow-wrap:anywhere}
+#content p{white-space:pre-wrap;font-size:16px;line-height:1.9;color:#253e36}
+#content img{display:block;max-width:100%;border-radius:10px;margin:auto}
+#content summary{cursor:pointer;color:var(--teal);margin-bottom:12px}
+#content a.line{display:block;margin-bottom:9px}
+@media(max-width:760px){
+ header{height:68px}#gate{display:block;max-width:460px;margin:3vh auto}.art{padding:24px}.scene,.stamp{display:none}.art h1{font-size:21px}.art p{margin-top:7px}
+ form{padding:24px}form h2{font-size:20px}.top{align-items:stretch;flex-direction:column}#query{max-width:none}.filters{flex-wrap:wrap}nav{flex:1 0 100%}nav button,select{flex:1}#cards{gap:12px}.title{padding:16px}#content{padding:16px}
+}
+</style></head>
+<body>
+<header><strong><img alt="" src="data:image/png;base64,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">映藏</strong><span>网页版</span>
+<div class="actions" id="actions" hidden><button id="reload">刷新</button><button id="lock">锁定</button></div></header>
+<main>
+<section id="gate">
+<div class="art"><div class="stamp">映藏 &nbsp; / &nbsp; 私人收藏</div><div class="scene" aria-hidden="true"><i></i><i></i><i></i></div>
+<h1>重遇收藏过的好内容</h1><p>从视频和笔记，到拾字保存的截图。<br>跨设备搜索、阅读，接着上次的进度看。</p></div>
+<form id="login" autocomplete="off">
+<h2>打开收藏库</h2><p>从 GitHub 私有仓库只读加载</p>
+<label>数据仓库<input id="repo" required value="yingcang-data" spellcheck="false" autocapitalize="none" placeholder="仓库名或完整 GitHub 链接"></label>
+<label>GitHub 令牌<input type="password" id="token" required autocomplete="off" placeholder="github_pat_…"></label>
+<label hidden id="old">旧版同步口令<input type="password" autocomplete="off" id="pass"></label>
+<div id="msg" role="alert"></div>
+<button class="primary" id="enter">解锁收藏</button>
+<p class="help">建议使用仅限数据仓库、Contents 只读的<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">细粒度令牌 ↗</a>。令牌只在本页内存中使用，锁定后清除。</p>
+</form></section>
+<section id="library" hidden>
+<div class="top"><div><h1>我的收藏</h1><p id="origin"></p></div><input id="query" type="search" aria-label="搜索收藏" placeholder="搜索标题、作者、笔记或截图文字"></div>
+<div class="filters"><nav><button data-mode="all">全部</button><button data-mode="videos">视频</button><button data-mode="shots">截图</button></nav>
+<select id="platform" aria-label="按来源筛选"></select><select id="topic" aria-label="按分类筛选"></select></div>
+<p id="state" role="status"></p>
+<div id="cards"></div><button id="more" hidden>显示更多</button></section>
+</main>
+<dialog id="detail"><div class="title"><h2 id="title"></h2><button id="close">关闭</button></div><div id="content"></div></dialog>
+<script>(() => {
+  // ../extension/github.js
+  function repository(value, allowShort = false) {
+    const raw = String(value ?? "").trim().replace(/／/g, "/").replace(/\s*\/\s*/g, "/");
+    if (!raw) throw Error("\u8BF7\u586B\u5199\u6570\u636E\u4ED3\u5E93\u540D\uFF0C\u4F8B\u5982 yingcang-data");
+    const url = raw.match(/^(?:https:\/\/|git@)?github\.com[/:]([^/?#]+\/[^/?#]+)(?:\/(?:tree\/[^?#]*)?)?(?:[?#].*)?$/i);
+    const name = (url ? url[1] : raw.replace(/\/$/, "")).replace(/\.git$/i, "").toLowerCase();
+    if (!/^[a-z\d][a-z\d-]{0,38}\/[a-z\d_][a-z\d._-]{0,99}$/i.test(name) && !(allowShort && /^[a-z\d_][a-z\d._-]{0,99}$/i.test(name)))
+      throw Error("\u4ED3\u5E93\u683C\u5F0F\u4E0D\u6B63\u786E\u3002\u53EF\u586B\u4ED3\u5E93\u540D\u3001\u7528\u6237\u540D/\u4ED3\u5E93\u540D\u6216\u5B8C\u6574 GitHub \u4ED3\u5E93\u94FE\u63A5\u3002");
+    if (["yingcang-edge", "shizi-android", "yingcang-web"].includes(name.split("/").pop())) throw Error("\u8FD9\u662F\u7A0B\u5E8F\u4ED3\u5E93\uFF0C\u8BF7\u6539\u7528\u6536\u85CF\u6570\u636E\u4ED3\u5E93 yingcang-data");
+    return name;
+  }
+  async function resolveRepository(value, token) {
+    const name = repository(value, true);
+    if (name.includes("/")) return name;
+    let response;
+    try {
+      response = await fetch("https://api.github.com/user", { headers: { Authorization: "Bearer " + token }, redirect: "error", cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(15e3) });
+    } catch {
+      throw Error("\u65E0\u6CD5\u8BFB\u53D6 GitHub \u7528\u6237\u540D\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u6216\u6539\u586B\u7528\u6237\u540D/\u4ED3\u5E93\u540D");
+    }
+    if (response.status === 401) throw Error("GitHub \u4EE4\u724C\u65E0\u6548\u6216\u5DF2\u8FC7\u671F");
+    if (!response.ok) throw Error("\u65E0\u6CD5\u81EA\u52A8\u83B7\u53D6\u7528\u6237\u540D\uFF0C\u8BF7\u586B\u5199\u5B8C\u6574\u7684\u7528\u6237\u540D/\u4ED3\u5E93\u540D");
+    const { login } = await response.json();
+    if (!login) throw Error("GitHub \u672A\u8FD4\u56DE\u7528\u6237\u540D\uFF0C\u8BF7\u586B\u5199\u5B8C\u6574\u4ED3\u5E93\u5730\u5740");
+    return repository(login + "/" + name);
+  }
+  var sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  var Github = class {
+    constructor(repo, token, readOnly = false) {
+      this.repo = repository(repo);
+      this.token = token;
+      this.readOnly = readOnly;
+      this.lastWrite = 0;
+    }
+    async call(path, { method = "GET", body, raw = false } = {}) {
+      if (method !== "GET") {
+        if (this.readOnly) throw Error("\u53EA\u8BFB\u67E5\u770B\u5668\u7981\u6B62\u5199\u5165");
+        const wait = this.lastWrite + 1050 - Date.now();
+        if (wait > 0) await sleep(wait);
+        this.lastWrite = Date.now();
+      }
+      let r;
+      try {
+        r = await fetch("https://api.github.com/repos/" + this.repo + path, {
+          method,
+          headers: { Authorization: "Bearer " + this.token, "Content-Type": "application/json", Accept: raw ? "application/vnd.github.raw+json" : "application/vnd.github+json" },
+          body: body ? JSON.stringify(body) : void 0,
+          redirect: "error",
+          cache: "no-store",
+          credentials: "omit",
+          signal: AbortSignal.timeout(24e3)
+        });
+      } catch {
+        throw Error("\u6682\u65F6\u65E0\u6CD5\u8FDE\u63A5 GitHub\uFF0C\u6539\u52A8\u5DF2\u7559\u5728\u672C\u673A\u3002\u8BF7\u68C0\u67E5\u7F51\u7EDC\u548C\u6269\u5C55\u7684 GitHub \u8BBF\u95EE\u6743\u9650\u3002");
+      }
+      if (!r.ok) {
+        const rate = r.status === 429 || r.headers.get("x-ratelimit-remaining") === "0" || r.headers.has("retry-after");
+        if (rate) {
+          const until = Number(r.headers.get("x-ratelimit-reset")) * 1e3;
+          const retry = Number(r.headers.get("retry-after")) * 1e3;
+          throw Object.assign(Error("GitHub \u8BF7\u6C42\u9650\u6D41\uFF0C\u7A0D\u540E\u4F1A\u81EA\u52A8\u91CD\u8BD5"), { retryAt: Math.max(Date.now() + (retry || 6e4), until || 0) });
+        }
+        if (path.startsWith("/git/refs/") && [409, 422].includes(r.status)) throw Object.assign(Error("\u6709\u5176\u4ED6\u8BBE\u5907\u521A\u521A\u63D0\u4EA4\uFF0C\u6B63\u5728\u91CD\u65B0\u5408\u5E76"), { race: true });
+        const missing = !path ? "\u5F53\u524D\u4EE4\u724C\u65E0\u6CD5\u8BBF\u95EE " + this.repo + "\u3002\u8BF7\u6838\u5BF9\u4ED3\u5E93\u5730\u5740\u548C\u4EE4\u724C\u6388\u6743\u7684\u4ED3\u5E93\u3002" : path.startsWith("/branches/") ? "\u65E0\u6CD5\u8BFB\u53D6\u9ED8\u8BA4\u5206\u652F\uFF0C\u8BF7\u68C0\u67E5 README \u521D\u59CB\u63D0\u4EA4\u548C\u4EE4\u724C\u7684 Contents \u6743\u9650\u3002" : "\u4E91\u7AEF\u6570\u636E\u6587\u4EF6\u4E0D\u53EF\u7528\uFF0C\u8BF7\u68C0\u67E5\u4ED3\u5E93\u5185\u5BB9\u548C\u4EE4\u724C\u6743\u9650\u3002";
+        throw Error({ 401: "GitHub \u4EE4\u724C\u65E0\u6548\u6216\u5DF2\u8FC7\u671F", 403: "\u8BF7\u68C0\u67E5\u4EE4\u724C\u662F\u5426\u6709\u6B64\u4ED3\u5E93 Contents " + (this.readOnly ? "\u8BFB\u53D6" : "\u8BFB\u5199") + "\u6743\u9650", 404: missing, 409: "\u8BF7\u5148\u5728\u4ED3\u5E93\u521B\u5EFA README \u5E76\u521D\u59CB\u5316\u9ED8\u8BA4\u5206\u652F", 422: "GitHub \u672A\u63A5\u53D7\u5199\u5165\uFF0C\u8BF7\u68C0\u67E5\u9ED8\u8BA4\u5206\u652F\u4FDD\u62A4\u89C4\u5219" }[r.status] || "GitHub \u8BF7\u6C42\u5931\u8D25\uFF08" + r.status + "\uFF09");
+      }
+      return raw ? r.text() : r.json();
+    }
+    async head() {
+      const repo = await this.call("");
+      if (repo.private !== true || repo.full_name.toLowerCase() !== this.repo || repo.fork) throw Error("\u4EC5\u5141\u8BB8\u4F7F\u7528\u72EC\u7ACB\u7684 GitHub \u79C1\u6709\u4ED3\u5E93");
+      if (!this.readOnly && repo.permissions?.push === false) throw Error("\u8BE5\u8D26\u53F7\u65E0\u6743\u5199\u5165\u4ED3\u5E93");
+      const branch = repo.default_branch;
+      if (!/^[\w./-]+$/.test(branch) || branch.includes("..")) throw Error("\u4E0D\u652F\u6301\u7684\u9ED8\u8BA4\u5206\u652F\u540D");
+      const ref = await this.call("/branches/" + encodeURIComponent(branch));
+      const commit = ref.commit.sha, tree = ref.commit.commit.tree.sha;
+      const root = await this.call("/git/trees/" + tree);
+      if (root.truncated) throw Error("\u8BF7\u4F7F\u7528\u72EC\u7ACB\u7684\u5C0F\u578B\u79C1\u6709\u4ED3\u5E93");
+      const index = root.tree.find((x) => x.path === "yingcang.json");
+      if (!index && root.tree.some((x) => !["README.md", "LICENSE", ".gitignore"].includes(x.path))) throw Error("\u8BF7\u4F7F\u7528\u4EC5\u542B README \u7684\u72EC\u7ACB\u79C1\u6709\u4ED3\u5E93\uFF0C\u907F\u514D\u8986\u76D6\u5176\u4ED6\u9879\u76EE");
+      return { branch, commit, tree, index: index?.sha || null, shots: root.tree.some((x) => x.path === "yingcang-shots.yc"), sizeKB: repo.size || 0, repoId: repo.id };
+    }
+    async read(head, path) {
+      return this.call("/contents/" + path + "?ref=" + head.commit, { raw: true });
+    }
+    async write(head, files) {
+      const tree = Object.entries(files).map(([path, content]) => ({ path, mode: "100644", type: "blob", content }));
+      const changed = await this.call("/git/trees", { method: "POST", body: { base_tree: head.tree, tree } });
+      const next = await this.call("/git/commits", { method: "POST", body: { message: "Sync encrypted library", tree: changed.sha, parents: [head.commit] } });
+      await this.call("/git/refs/heads/" + head.branch, { method: "PATCH", body: { sha: next.sha, force: false } });
+      return next.sha;
+    }
+  };
+
+  // ../extension/core.js
+  var inbox = "\u5F85\u5206\u7C7B";
+  var rules = [
+    ["\u4EBA\u5DE5\u667A\u80FD", /人工智能|机器学习|大模型|生成式|提示词|chatgpt|claude|deepseek|comfyui|stable diffusion|\bai\b|midjourney|codex|llm/i],
+    ["\u7F16\u7A0B\u5F00\u53D1", /编程|代码|程序员|算法|开发者|编译|数据库|python|javascript|github|rust|docker|typescript|\bsql\b/i],
+    ["\u8BBE\u8BA1\u521B\u4F5C", /插画|绘画|建模|视觉设计|平面设计|blender|photoshop|figma|绘制|手绘|字体设计|procreate/i],
+    ["\u6444\u5F71\u526A\u8F91", /剪辑|达芬奇|调色|摄像|摄影|相机|镜头|premiere|after effects|davinci|cinematography/i],
+    ["\u97F3\u4E50\u73B0\u573A", /[♪♫🎵🎶]|音乐|现场演唱|歌曲|翻唱|演唱会|钢琴|吉他|乐队|纯享|专辑|歌手|\b(music|mv|cover|concert|song|remix|live session|lyrics|audio|album)\b/i],
+    ["\u77E5\u8BC6\u5B66\u4E60", /人文|心理学|英语|单词|历史|学习|科普|地理|哲学|教学|数学|物理|科学|教育|science|history|lesson/i],
+    ["\u5F71\u89C6\u52A8\u6F2B", /电影|纪录片|番剧|动漫|动画|预告片|影视|anime|trailer|movie|film/i],
+    ["\u79D1\u6280\u6570\u7801", /手机|硬件|评测|数码|显卡|苹果发布会|笔记本|电脑|iphone|macbook/i],
+    ["\u6E38\u620F", /游戏|实况|速通|攻略|通关|原神|黑神话|游戏解说|gameplay|minecraft|gaming/i],
+    ["\u65E5\u5E38\u751F\u6D3B", /旅行|探店|美食|健身|旅行|烹饪|减脂|做饭|vlog|travel|cooking|workout/i]
+  ];
+  var defaults = rules.map((r) => r[0]);
+  function identify(raw) {
+    let u;
+    try {
+      u = new URL(raw);
+    } catch {
+      return null;
+    }
+    if (u.protocol !== "https:" || u.port || u.username || u.password) return null;
+    if (/(^|\.)youtube\.com$/.test(u.hostname) || u.hostname === "youtu.be") {
+      const v = u.hostname === "youtu.be" ? u.pathname.slice(1) : u.pathname === "/watch" ? u.searchParams.get("v") : u.pathname.match(/^\/(?:shorts|live)\/([\w-]+)\/?$/)?.[1];
+      if (!/^[\w-]{11}$/.test(v || "")) return null;
+      return { id: "yt:" + v, site: "YouTube", url: "https://www.youtube.com/watch?v=" + v, video: v };
+    }
+    if (/(^|\.)bilibili\.com$/.test(u.hostname)) {
+      const v = u.pathname.match(/^\/video\/(BV[A-Za-z0-9]{10}|av\d{1,14})\/?$/i)?.[1];
+      const p = Number(u.searchParams.get("p") || 1);
+      if (!v || !Number.isInteger(p) || p < 1 || p > 1e5) return null;
+      return { id: "bili:" + v + ":" + p, site: "B\u7AD9", url: "https://www.bilibili.com/video/" + v + "/" + (p > 1 ? "?p=" + p : ""), video: v, p };
+    }
+    return null;
+  }
+  function resume(row, t = row.time) {
+    const url = new URL(row.url);
+    if (t > 0) url.searchParams.set("t", Math.floor(t) + (row.site === "B\u7AD9" ? "" : "s"));
+    return url.href;
+  }
+  function clock(s) {
+    return [Math.floor(s / 3600), Math.floor(s / 60) % 60, Math.floor(s) % 60].slice(s >= 3600 ? 0 : 1).map((n) => String(n).padStart(2, "0")).join(":");
+  }
+
+  // ../extension/vault.js
+  var utf = new TextEncoder();
+  var text = new TextDecoder("utf8", { fatal: true });
+  function b64(u) {
+    let s = "";
+    for (let i = 0; i < u.length; i += 16384) s += String.fromCharCode(...u.subarray(i, i + 16384));
+    return btoa(s);
+  }
+  function bytes(s) {
+    const a = atob(s), u = new Uint8Array(a.length);
+    for (let i = 0; i < a.length; i++) u[i] = a.charCodeAt(i);
+    return u;
+  }
+  var randomSalt = () => b64(crypto.getRandomValues(new Uint8Array(16)));
+  async function derive(pass, salt) {
+    if (bytes(salt).length !== 16) throw Error("\u4E0D\u652F\u6301\u7684\u5BC6\u94A5\u53C2\u6570");
+    const key = await crypto.subtle.importKey("raw", utf.encode(pass), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: bytes(salt), iterations: 6e5 }, key, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+  async function hash(data) {
+    return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", data)), (x) => x.toString(16).padStart(2, "0")).join("");
+  }
+  async function open(key, context, cipher) {
+    try {
+      const zipped = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(cipher.slice(0, 16)), additionalData: utf.encode(context) }, key, bytes(cipher.slice(16)));
+      const stream = new Blob([zipped]).stream().pipeThrough(new DecompressionStream("gzip"));
+      const reader = stream.getReader(), chunks = [];
+      let count = 0;
+      for (; ; ) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if ((count += value.length) > 64e6) {
+          await reader.cancel();
+          throw Error();
+        }
+        chunks.push(value);
+      }
+      return JSON.parse(text.decode(await new Blob(chunks).arrayBuffer()));
+    } catch {
+      throw Error("\u4E91\u7AEF\u6587\u4EF6\u6821\u9A8C\u5931\u8D25\u6216\u65E7\u7248\u540C\u6B65\u53E3\u4EE4\u9519\u8BEF\uFF0C\u672A\u8986\u76D6\u6536\u85CF\u3002");
+    }
+  }
+  function slot(id) {
+    let n = 2166136261;
+    for (const c of id) n = Math.imul(n ^ c.charCodeAt(0), 16777619);
+    return ((n >>> 0) % 64).toString(16).padStart(2, "0");
+  }
+  function project(row) {
+    const src = identify(row.url);
+    if (!src || src.id !== row.id) throw Error("\u65E0\u6548\u7684\u89C6\u9891\u6807\u8BC6\uFF0C\u5DF2\u6682\u505C\u540C\u6B65");
+    const num = (v) => Number.isFinite(v) && v >= 0 ? v : 0;
+    const list = (a) => Array.isArray(a) ? a.filter((v) => typeof v === "string") : [];
+    const str = (v) => typeof v === "string" ? v : "";
+    return {
+      ...src,
+      title: str(row.title),
+      author: str(row.author),
+      desc: str(row.desc),
+      words: list(row.words),
+      time: num(row.time),
+      duration: num(row.duration),
+      at: num(row.at),
+      deleted: num(row.deleted),
+      star: !!row.star,
+      later: !!row.later,
+      linkOnly: !!row.linkOnly,
+      folder: str(row.folder) || inbox,
+      tags: list(row.tags),
+      via: str(row.via),
+      lang: str(row.lang),
+      note: str(row.note)
+    };
+  }
+  function validateRow(row) {
+    const id = row?.id;
+    if (!/^(?:yt:[\w-]{11}|bili:(?:BV[A-Za-z0-9]{10}|av\d{1,14}):[1-9]\d{0,5})$/i.test(id)) throw Error("\u4E91\u7AEF\u6761\u76EE\u6807\u8BC6\u5F02\u5E38");
+    if (Number.isSafeInteger(row.removed) && row.removed > 0) return { id, removed: row.removed };
+    const data = project(row);
+    for (const k of ["cover", "subs"]) if (row[k]) {
+      const { h, p } = row[k];
+      if (!/^[0-9a-f]{64}$/.test(h) || !/^[\da-f-]{36}$/.test(p)) throw Error("\u9644\u4EF6\u7D22\u5F15\u5F02\u5E38");
+      data[k] = { h, p };
+    }
+    return data;
+  }
+
+  // ../extension/reader.js
+  var entry = "yingcang.json";
+  var packPath = (p) => "yc-data/media/" + p.slice(0, 2) + "/" + p + ".yc";
+  var bucketPath = (k) => "yc-data/items/" + k + ".yc";
+  var keys = (o) => Object.keys(o).sort();
+  var fields = (rows, k) => keys(rows).filter((id) => slot(id) === k).map((id) => rows[id]);
+  var safeguard = (msg) => {
+    throw Error(msg || "\u4E91\u7AEF\u7D22\u5F15\u635F\u574F\uFF0C\u5DF2\u505C\u6B62\u540C\u6B65");
+  };
+  async function cloudState(api, head, auth, base) {
+    let header = null;
+    if (head.index) {
+      header = JSON.parse(await api.read(head, entry));
+      if (![1, 2].includes(header.v) || typeof header.salt !== "string" || typeof header.body !== "string") safeguard();
+    } else if (base || auth.key || !auth.creating) safeguard("\u4E91\u7AEF\u7D22\u5F15\u7F3A\u5931\u3002\u4E3A\u907F\u514D\u8986\u76D6\uFF0C\u5DF2\u6682\u505C\u5199\u5165\u3002");
+    const v = header?.v || (auth.pass ? 1 : 2);
+    if (v === 1 && !auth.key && !auth.pass) safeguard("\u6B64\u4ED3\u5E93\u4F7F\u7528\u65E7\u7248\u52A0\u5BC6\uFF0C\u8BF7\u8F93\u5165\u539F\u540C\u6B65\u53E3\u4EE4\u3002");
+    if (v === 2 && auth.pass) safeguard("\u8BE5\u5E93\u53EA\u9700 GitHub \u4EE4\u724C\uFF0C\u8BF7\u6E05\u7A7A\u65E7\u7248\u540C\u6B65\u53E3\u4EE4\u3002");
+    const salt = header?.salt ?? (v === 1 ? randomSalt() : b64(crypto.getRandomValues(new Uint8Array(32))));
+    if (v === 2 && bytes(salt).length !== 32) safeguard();
+    if (auth.salt && auth.salt !== salt || base && base.salt !== salt) safeguard("\u4E91\u7AEF\u5BC6\u94A5\u53D1\u751F\u53D8\u5316\uFF0C\u5DF2\u6682\u505C\u540C\u6B65\u3002\u8BF7\u6838\u5B9E\u4ED3\u5E93\u3002");
+    const key = auth.key || (v === 1 ? await derive(auth.pass, salt) : await crypto.subtle.importKey("raw", bytes(salt), "AES-GCM", false, ["encrypt", "decrypt"]));
+    if (!header) return { v, key, salt, rows: {}, rev: {}, folders: null };
+    const manifest = await open(key, entry, header.body);
+    if (!Array.isArray(manifest.folders) || !manifest.folders.every((f) => typeof f === "string" && f.length <= 40) || !manifest.rev) safeguard();
+    const rows = {};
+    for (const k of keys(manifest.rev)) {
+      const ref = manifest.rev[k];
+      if (!/^[0-3][0-9a-f]$/.test(k) || !/^[0-9a-f-]{36}$/.test(ref)) safeguard();
+      const path = bucketPath(k);
+      const list = base?.rev[k] === ref ? fields(base.rows, k) : await open(key, path + ref, await api.read(head, path));
+      if (!Array.isArray(list)) safeguard();
+      for (const r of list) {
+        const item = validateRow(r);
+        if (slot(item.id) !== k || rows[item.id]) safeguard();
+        rows[item.id] = item;
+      }
+    }
+    if (base && keys(base.rows).some((id) => !rows[id])) safeguard("\u4E91\u7AEF\u5386\u53F2\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u5148\u68C0\u67E5\u662F\u5426\u56DE\u9000\u8FC7\u4ED3\u5E93\u3002");
+    return { v, key, salt, rows, rev: manifest.rev, folders: manifest.folders };
+  }
+  var shotIndex = "yingcang-shots.yc";
+  var valid = (id) => typeof id === "string" && /^[a-zA-Z0-9_-]{43}$/.test(id);
+  var shotPath = (id) => "yc-data/screens/" + id + ".yc";
+  function validateShot(x) {
+    if (!valid(x?.id) || !Number.isSafeInteger(x.at) || x.at <= 0 || typeof x.title !== "string" || x.title.length > 120 || typeof x.folder !== "string" || x.folder.length > 40 || typeof x.text !== "string" || x.text.length > 16e3) throw Error("\u622A\u56FE\u7D22\u5F15\u683C\u5F0F\u5F02\u5E38");
+    const { id, title, at, folder, text: text2, cut } = x;
+    const platform = typeof x.platform === "string" && x.platform.length <= 32 && x.platform.trim() ? x.platform : "\u5176\u4ED6";
+    return { id, title, at, folder, platform, text: text2, cut: !!cut };
+  }
+  async function checkedShot(id, jpeg) {
+    if (!valid(id) || typeof jpeg !== "string" || jpeg.length > 3e6 || !jpeg.startsWith("/9j/")) throw Error("\u622A\u56FE\u683C\u5F0F\u5F02\u5E38");
+    const hash2 = await crypto.subtle.digest("SHA-256", bytes(jpeg));
+    if (b64(new Uint8Array(hash2)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "") !== id) throw Error("\u622A\u56FE\u6821\u9A8C\u5931\u8D25");
+    return jpeg;
+  }
+  async function readShots(api, head, key) {
+    const list = head.shots ? await open(key, shotIndex, await api.read(head, shotIndex)) : [];
+    if (!Array.isArray(list)) throw Error("\u622A\u56FE\u7D22\u5F15\u5F02\u5E38");
+    const items = new Map(list.map(validateShot).map((v) => [v.id, v]));
+    if (items.size !== list.length) throw Error("\u622A\u56FE\u7D22\u5F15\u91CD\u590D");
+    return items;
+  }
+
+  // viewer.js
+  var $ = (id) => document.getElementById(id);
+  var node = (tag, text2 = "", cls = "") => {
+    const e = document.createElement(tag);
+    e.textContent = text2;
+    e.className = cls;
+    return e;
+  };
+  var date = (n) => new Date(n).toLocaleDateString("zh-CN");
+  var modes = [...document.querySelectorAll("[data-mode]")];
+  var session = null;
+  var version = 0;
+  var mode = "all";
+  var limit = 24;
+  var expiry;
+  var covers = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      covers.unobserve(e.target);
+      e.target.load();
+    }
+  });
+  function closeDetail() {
+    $("detail").close();
+    $("content").replaceChildren();
+    $("title").textContent = "";
+  }
+  function lock() {
+    version++;
+    clearTimeout(expiry);
+    closeDetail();
+    covers.disconnect();
+    session = null;
+    $("cards").replaceChildren();
+    $("query").value = "";
+    $("topic").replaceChildren();
+    $("platform").replaceChildren();
+    for (const id of ["origin", "state", "msg"]) $(id).textContent = "";
+    $("actions").hidden = $("library").hidden = $("old").hidden = true;
+    $("gate").hidden = false;
+    $("login").reset();
+    $("enter").disabled = $("reload").disabled = false;
+    $("enter").textContent = "\u89E3\u9501\u6536\u85CF";
+    mode = "all";
+    limit = 24;
+    window.scrollTo(0, 0);
+  }
+  function active() {
+    clearTimeout(expiry);
+    if (session) expiry = setTimeout(lock, 15 * 60 * 1e3);
+  }
+  for (const event of ["pointerdown", "keydown", "scroll"]) document.addEventListener(event, active, { passive: true, capture: true });
+  window.addEventListener("pagehide", lock);
+  $("lock").onclick = lock;
+  $("close").onclick = closeDetail;
+  $("detail").onclose = () => {
+    if (!$("detail").open) $("content").replaceChildren();
+  };
+  $("repo").oninput = () => {
+    $("old").hidden = true;
+    $("pass").value = "";
+  };
+  $("login").onsubmit = (e) => {
+    e.preventDefault();
+    connect();
+  };
+  $("reload").onclick = () => connect(session);
+  async function connect(current) {
+    const ticket = ++version;
+    $("enter").disabled = $("reload").disabled = true;
+    $("enter").textContent = "\u6B63\u5728\u8BFB\u53D6\u2026";
+    $("msg").textContent = "";
+    if (current) $("state").textContent = "\u6B63\u5728\u5237\u65B0\u2026";
+    try {
+      const token = $("token").value.trim();
+      if (!current && !/^github_pat_[a-zA-Z0-9_]+$/.test(token)) throw Error("\u8BF7\u586B\u5199 GitHub \u7EC6\u7C92\u5EA6\u8BBF\u95EE\u4EE4\u724C");
+      const api = current?.api || new Github(await resolveRepository($("repo").value, token), token, true);
+      if (ticket !== version) return;
+      const head = await api.head();
+      if (!head.index) throw Error("\u4ED3\u5E93\u5DF2\u8FDE\u63A5\uFF0C\u6682\u65F6\u6CA1\u6709\u4E91\u7AEF\u6536\u85CF\u3002\u8BF7\u5728\u6620\u85CF\u6216\u62FE\u5B57\u5148\u5B8C\u6210\u4E00\u6B21\u540C\u6B65\u3002");
+      if (current && head.repoId !== current.head.repoId) throw Error("\u4ED3\u5E93\u5DF2\u53D8\u66F4\uFF0C\u8BF7\u91CD\u65B0\u89E3\u9501");
+      const auth = current ? { key: current.key, salt: current.salt } : { pass: $("pass").value };
+      const state = await cloudState(api, head, auth, null);
+      const rows = Object.values(state.rows).filter((r) => !r.deleted && !r.removed).map((r) => ({ ...r, platform: r.site }));
+      const photos = await readShots(api, head, state.key);
+      for (const r of photos.values()) rows.push({ ...r, shot: true });
+      if (ticket !== version) return;
+      session = { api, head, key: state.key, salt: state.salt, rows: rows.sort((a, b) => b.at - a.at), packs: /* @__PURE__ */ new Map() };
+      $("token").value = $("pass").value = "";
+      $("gate").hidden = true;
+      $("actions").hidden = $("library").hidden = false;
+      $("origin").textContent = api.repo + " \xB7 \u53EA\u8BFB \xB7 " + (/* @__PURE__ */ new Date()).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" }) + " \u66F4\u65B0";
+      active();
+      render();
+      if (!current) window.scrollTo(0, 0);
+    } catch (e) {
+      if (ticket !== version) return;
+      if (e.message.includes("\u539F\u540C\u6B65\u53E3\u4EE4")) {
+        $("old").hidden = false;
+        $("pass").focus();
+      }
+      const message = e instanceof SyntaxError ? "\u4ED3\u5E93\u7D22\u5F15\u65E0\u6CD5\u89E3\u6790\uFF0C\u8BF7\u68C0\u67E5\u540C\u6B65\u72B6\u6001\u3002" : e.message;
+      if (current) {
+        lock();
+        $("repo").value = current.api.repo;
+      }
+      $("msg").textContent = message;
+    } finally {
+      if (ticket === version) {
+        $("enter").disabled = $("reload").disabled = false;
+        $("enter").textContent = "\u89E3\u9501\u6536\u85CF";
+      }
+    }
+  }
+  async function media(s, { p, h }) {
+    const path = packPath(p);
+    if (!s.packs.has(p)) {
+      if (s.packs.size >= 8) s.packs.delete(s.packs.keys().next().value);
+      s.packs.set(p, s.api.read(s.head, path).then((data2) => open(s.key, path, data2)).catch((e) => {
+        s.packs.delete(p);
+        throw e;
+      }));
+    }
+    const data = (await s.packs.get(p))[h];
+    if (typeof data !== "string" || await hash(bytes(data)) !== h) throw Error("\u9644\u4EF6\u6821\u9A8C\u5931\u8D25");
+    return data;
+  }
+  async function picture(box, r) {
+    const s = session;
+    if (!s || !box.isConnected) return;
+    try {
+      const path = r.shot ? shotPath(r.id) : "";
+      const jpeg = r.shot ? await checkedShot(r.id, await open(s.key, path, await s.api.read(s.head, path))) : await media(s, r.cover);
+      if (!jpeg.startsWith("/9j/")) throw Error("\u56FE\u7247\u683C\u5F0F\u5F02\u5E38");
+      if (s !== session || !box.isConnected) return;
+      const img = node("img");
+      img.alt = r.title;
+      img.src = "data:image/jpeg;base64," + jpeg;
+      box.replaceChildren(img);
+    } catch (e) {
+      box.textContent = e.message;
+    }
+  }
+  function link(r, label, time = r.time) {
+    const a = node("a", label, "primary");
+    a.href = resume(r, time);
+    a.target = "_blank";
+    a.rel = "noreferrer noopener";
+    return a;
+  }
+  function detail(r) {
+    const s = session, body = $("content"), pic = node("div", "\u6B63\u5728\u8BFB\u53D6\u56FE\u7247\u2026");
+    $("title").textContent = r.title || "\u672A\u547D\u540D\u6536\u85CF";
+    body.replaceChildren(node("small", [r.platform, r.folder, r.author, date(r.at)].filter(Boolean).join(" \xB7 ")));
+    if (r.shot || r.cover) {
+      body.append(pic);
+      picture(pic, r);
+    }
+    if (r.shot) {
+      const copy = node("button", "\u590D\u5236\u6587\u5B57");
+      copy.disabled = !r.text;
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(r.text);
+          copy.textContent = "\u5DF2\u590D\u5236";
+        } catch {
+          copy.textContent = "\u8BF7\u624B\u52A8\u9009\u53D6\u4E0B\u65B9\u6587\u5B57";
+        }
+      };
+      body.append(copy, node("p", r.text || "\u6682\u65E0\u8BC6\u522B\u6587\u5B57"));
+    } else {
+      body.append(link(r, r.time ? "\u4ECE " + clock(r.time) + " \u7EE7\u7EED\u89C2\u770B \u2197" : "\u6253\u5F00\u539F\u89C6\u9891 \u2197"));
+      if (r.note) body.append(node("h3", "\u7B14\u8BB0"), node("p", r.note));
+      if (r.desc) body.append(node("p", r.desc));
+      if (r.subs) {
+        const box = node("details"), list = node("div");
+        box.append(node("summary", "\u67E5\u770B\u5B57\u5E55"), list);
+        body.append(box);
+        box.ontoggle = async () => {
+          if (!box.open || list.childNodes.length) return;
+          list.textContent = "\u8BFB\u53D6\u4E2D\u2026";
+          try {
+            let more = function() {
+              for (const row of subs.slice(n, n + 150)) {
+                const t = Number(row.start) || 0, a = link(r, clock(t) + "\u3000" + row.text, t);
+                a.className = "line";
+                list.append(a);
+              }
+              n += 150;
+              if (n < subs.length) {
+                const b = node("button", "\u66F4\u591A\u5B57\u5E55");
+                b.onclick = () => {
+                  b.remove();
+                  more();
+                };
+                list.append(b);
+              }
+            };
+            const subs = JSON.parse(new TextDecoder().decode(bytes(await media(s, r.subs))));
+            if (!box.isConnected || session !== s) return;
+            if (!Array.isArray(subs)) throw Error("\u5B57\u5E55\u683C\u5F0F\u5F02\u5E38");
+            list.replaceChildren();
+            let n = 0;
+            more();
+          } catch (e) {
+            list.textContent = e.message;
+          }
+        };
+      }
+    }
+    $("detail").showModal();
+    $("detail").scrollTop = 0;
+  }
+  function choices(id, all, values) {
+    const select = $(id), previous = select.value;
+    select.replaceChildren(new Option(all, ""));
+    for (const v of new Set(values)) if (v) select.add(new Option(v, v));
+    select.value = values.includes(previous) ? previous : "";
+    return select.value;
+  }
+  function render() {
+    if (!session) return;
+    covers.disconnect();
+    for (const b of modes) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+    const rows = session.rows.filter((r) => mode === "all" || (r.shot ? "shots" : "videos") === mode);
+    const p = choices("platform", "\u5168\u90E8\u6765\u6E90", rows.map((r) => r.platform));
+    const scoped = rows.filter((r) => !p || p === r.platform);
+    const f = choices("topic", "\u5168\u90E8\u5206\u7C7B", scoped.map((r) => r.folder));
+    const q = $("query").value.trim().toLowerCase();
+    const results = scoped.filter((r) => (!f || f === r.folder) && (!q || [r.title, r.author, r.note, r.text, r.desc, r.tags, r.folder, r.platform].join(" ").toLowerCase().includes(q)));
+    $("state").textContent = results.length ? results.length + " \u6761\u6536\u85CF \xB7 \u6700\u8FD1\u4F18\u5148" : session.rows.length ? "\u6CA1\u6709\u5339\u914D\u7684\u6536\u85CF" : "\u4E91\u7AEF\u8FD8\u6CA1\u6709\u6536\u85CF";
+    $("cards").replaceChildren();
+    for (const r of results.slice(0, limit)) {
+      const b = node("button", "", r.shot ? "card shot" : "card");
+      if (!r.shot) {
+        const thumb = node("div", r.cover ? "\u52A0\u8F7D\u4E2D\u2026" : r.site, "cover");
+        b.append(thumb);
+        if (r.cover) {
+          thumb.load = () => picture(thumb, r);
+          covers.observe(thumb);
+        }
+      }
+      b.append(node("span", (r.shot ? "\u622A\u56FE \xB7 " : "") + r.platform + "\u3000/\u3000" + r.folder, "meta"), node("strong", r.title || "\u672A\u547D\u540D\u6536\u85CF"));
+      const snippet = r.shot ? r.text : r.note || r.author;
+      if (snippet) b.append(node("span", snippet.slice(0, 160), "snippet"));
+      b.append(node("small", date(r.at) + (r.subs ? "\u3000\xB7\u3000\u542B\u5B57\u5E55" : "")));
+      b.onclick = () => detail(r);
+      $("cards").append(b);
+    }
+    $("more").hidden = results.length <= limit;
+  }
+  for (const b of modes) b.onclick = () => {
+    mode = b.dataset.mode;
+    limit = 24;
+    render();
+  };
+  $("query").oninput = $("platform").onchange = $("topic").onchange = () => {
+    limit = 24;
+    render();
+  };
+  $("more").onclick = () => {
+    limit += 24;
+    render();
+  };
+})();
+</script></body></html>
