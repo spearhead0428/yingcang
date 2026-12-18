@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; script-src 'sha256-ecNDtAfX+b5oKnw2fGNTxqisM86+wlas6eht74vcW/w='; style-src 'sha256-rBIjxT21jKEv5yQmqh0j5ZNpbF0Z6CYj268UsGj/YtE='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; script-src 'sha256-4WdPOKtEOKreoS55R8lT1ot5EQB3eSP7+gTRtKieBxY='; style-src 'sha256-Vw9HI0ttveUMWjkdXFesalf+f9mJw7E5GUhYv7/bKIc='">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>映藏 · 云端收藏</title>
@@ -64,6 +64,11 @@ nav [aria-pressed=true]{color:var(--teal);background:white;box-shadow:0 2px 5px 
 .cover{display:grid;place-items:center;aspect-ratio:16/9;background:#e5eee9;color:#65887f;width:100%;overflow:hidden}
 .cover img{width:100%;height:100%;min-height:0;object-fit:cover}
 .card.shot{border-top:4px solid #65a58f}
+#tagBar,.tags{display:flex;flex-wrap:wrap;gap:6px}
+#tagBar{margin:0 0 12px}
+.cardTags{margin:0 16px 6px}
+.tagPill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:14px;font-size:12px;font-weight:550;background:#e8f3f0;color:#12594d;border:1px solid #d4e6e0}
+#tagBar button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
 #more{display:block;margin:24px auto}
 dialog{border:0;border-radius:20px;width:min(94vw,740px);max-height:90dvh;padding:0;color:inherit}
 dialog::backdrop{background:#071c1ba3}
@@ -100,6 +105,7 @@ dialog::backdrop{background:#071c1ba3}
 <div class="top"><div><h1>我的收藏</h1><p id="origin"></p></div><input id="query" type="search" aria-label="搜索收藏" placeholder="搜索标题、作者、笔记或截图文字"></div>
 <div class="filters"><nav><button data-mode="all">全部</button><button data-mode="videos">视频</button><button data-mode="shots">截图</button></nav>
 <select id="platform" aria-label="按来源筛选"></select><select id="topic" aria-label="按分类筛选"></select></div>
+<div id="tagBar" aria-label="按标签筛选" hidden></div>
 <p id="state" role="status"></p>
 <div id="cards"></div><button id="more" hidden>显示更多</button></section>
 </main>
@@ -378,7 +384,8 @@ dialog::backdrop{background:#071c1ba3}
     if (!valid(x?.id) || !Number.isSafeInteger(x.at) || x.at <= 0 || typeof x.title !== "string" || x.title.length > 120 || typeof x.folder !== "string" || x.folder.length > 40 || typeof x.text !== "string" || x.text.length > 16e3) throw Error("\u622A\u56FE\u7D22\u5F15\u683C\u5F0F\u5F02\u5E38");
     const { id, title, at, folder, text: text2, cut } = x;
     const platform = typeof x.platform === "string" && x.platform.length <= 32 && x.platform.trim() ? x.platform : "\u5176\u4ED6";
-    return { id, title, at, folder, platform, text: text2, cut: !!cut };
+    const tags = Array.isArray(x.tags) ? [...new Set(x.tags.filter((t) => typeof t === "string").map((t) => t.trim().replace(/^[#＃]+/, "").slice(0, 20)).filter(Boolean))].slice(0, 8) : [];
+    return tags.length ? { id, title, at, folder, platform, text: text2, cut: !!cut, tags } : { id, title, at, folder, platform, text: text2, cut: !!cut };
   }
   async function checkedShot(id, jpeg) {
     if (!valid(id) || typeof jpeg !== "string" || jpeg.length > 3e6 || !jpeg.startsWith("/9j/")) throw Error("\u622A\u56FE\u683C\u5F0F\u5F02\u5E38");
@@ -407,6 +414,7 @@ dialog::backdrop{background:#071c1ba3}
   var session = null;
   var version = 0;
   var mode = "all";
+  var tagFilter = "";
   var limit = 24;
   var expiry;
   var covers = new IntersectionObserver((entries) => {
@@ -430,6 +438,8 @@ dialog::backdrop{background:#071c1ba3}
     $("query").value = "";
     $("topic").replaceChildren();
     $("platform").replaceChildren();
+    $("tagBar").replaceChildren();
+    $("tagBar").hidden = true;
     for (const id of ["origin", "state", "msg"]) $(id).textContent = "";
     $("actions").hidden = $("library").hidden = $("old").hidden = true;
     $("gate").hidden = false;
@@ -437,6 +447,7 @@ dialog::backdrop{background:#071c1ba3}
     $("enter").disabled = $("reload").disabled = false;
     $("enter").textContent = "\u89E3\u9501\u6536\u85CF";
     mode = "all";
+    tagFilter = "";
     limit = 24;
     window.scrollTo(0, 0);
   }
@@ -547,6 +558,20 @@ dialog::backdrop{background:#071c1ba3}
     const s = session, body = $("content"), pic = node("div", "\u6B63\u5728\u8BFB\u53D6\u56FE\u7247\u2026");
     $("title").textContent = r.title || "\u672A\u547D\u540D\u6536\u85CF";
     body.replaceChildren(node("small", [r.platform, r.folder, r.author, date(r.at)].filter(Boolean).join(" \xB7 ")));
+    if (Array.isArray(r.tags) && r.tags.length) {
+      const row = node("div", "", "tags");
+      for (const t of r.tags) {
+        const b = node("button", "#" + t, "tagPill");
+        b.onclick = () => {
+          closeDetail();
+          tagFilter = t;
+          limit = 24;
+          render();
+        };
+        row.append(b);
+      }
+      body.append(row);
+    }
     if (r.shot || r.cover) {
       body.append(pic);
       picture(pic, r);
@@ -621,8 +646,31 @@ dialog::backdrop{background:#071c1ba3}
     const p = choices("platform", "\u5168\u90E8\u6765\u6E90", rows.map((r) => r.platform));
     const scoped = rows.filter((r) => !p || p === r.platform);
     const f = choices("topic", "\u5168\u90E8\u5206\u7C7B", scoped.map((r) => r.folder));
+    const inFolder = scoped.filter((r) => !f || f === r.folder);
+    const tagCounts = /* @__PURE__ */ new Map();
+    for (const r of inFolder) if (Array.isArray(r.tags)) {
+      for (const t of r.tags) if (t) tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
+    }
+    if (tagFilter && !tagCounts.has(tagFilter)) tagFilter = "";
+    const tagBar = $("tagBar");
+    tagBar.replaceChildren();
+    if (tagCounts.size) {
+      tagBar.hidden = false;
+      const sorted = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 30);
+      for (const [name, n] of [["", tagCounts.size], ...sorted]) {
+        const b = node("button", name ? "#" + name + " " + n : "\u5168\u90E8\u6807\u7B7E", "tagPill");
+        b.dataset.tag = name;
+        b.setAttribute("aria-pressed", String(name === tagFilter));
+        b.onclick = () => {
+          tagFilter = name;
+          limit = 24;
+          render();
+        };
+        tagBar.append(b);
+      }
+    } else tagBar.hidden = true;
     const q = $("query").value.trim().toLowerCase();
-    const results = scoped.filter((r) => (!f || f === r.folder) && (!q || [r.title, r.author, r.note, r.text, r.desc, r.tags, r.folder, r.platform].join(" ").toLowerCase().includes(q)));
+    const results = inFolder.filter((r) => (!tagFilter || Array.isArray(r.tags) && r.tags.includes(tagFilter)) && (!q || [r.title, r.author, r.note, r.text, r.desc, r.tags, r.folder, r.platform].join(" ").toLowerCase().includes(q)));
     $("state").textContent = results.length ? results.length + " \u6761\u6536\u85CF \xB7 \u6700\u8FD1\u4F18\u5148" : session.rows.length ? "\u6CA1\u6709\u5339\u914D\u7684\u6536\u85CF" : "\u4E91\u7AEF\u8FD8\u6CA1\u6709\u6536\u85CF";
     $("cards").replaceChildren();
     for (const r of results.slice(0, limit)) {
@@ -636,6 +684,11 @@ dialog::backdrop{background:#071c1ba3}
         }
       }
       b.append(node("span", (r.shot ? "\u622A\u56FE \xB7 " : "") + r.platform + "\u3000/\u3000" + r.folder, "meta"), node("strong", r.title || "\u672A\u547D\u540D\u6536\u85CF"));
+      if (Array.isArray(r.tags) && r.tags.length) {
+        const tags = node("div", "", "tags cardTags");
+        for (const t of r.tags.slice(0, 4)) tags.append(node("span", "#" + t, "tagPill"));
+        b.append(tags);
+      }
       const snippet = r.shot ? r.text : r.note || r.author;
       if (snippet) b.append(node("span", snippet.slice(0, 160), "snippet"));
       b.append(node("small", date(r.at) + (r.subs ? "\u3000\xB7\u3000\u542B\u5B57\u5E55" : "")));
