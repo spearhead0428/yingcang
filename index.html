@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; script-src 'sha256-4WdPOKtEOKreoS55R8lT1ot5EQB3eSP7+gTRtKieBxY='; style-src 'sha256-Vw9HI0ttveUMWjkdXFesalf+f9mJw7E5GUhYv7/bKIc='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src https://api.github.com; img-src data:; script-src 'sha256-y8tLaLljc8KTLY42I0sIaOWib4VSYT+RVYOGLxphL2s='; style-src 'sha256-Vw9HI0ttveUMWjkdXFesalf+f9mJw7E5GUhYv7/bKIc='">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>映藏 · 云端收藏</title>
@@ -189,9 +189,9 @@ dialog::backdrop{background:#071c1ba3}
       const commit = ref.commit.sha, tree = ref.commit.commit.tree.sha;
       const root = await this.call("/git/trees/" + tree);
       if (root.truncated) throw Error("\u8BF7\u4F7F\u7528\u72EC\u7ACB\u7684\u5C0F\u578B\u79C1\u6709\u4ED3\u5E93");
-      const index = root.tree.find((x) => x.path === "yingcang.json");
-      if (!index && root.tree.some((x) => !["README.md", "LICENSE", ".gitignore"].includes(x.path))) throw Error("\u8BF7\u4F7F\u7528\u4EC5\u542B README \u7684\u72EC\u7ACB\u79C1\u6709\u4ED3\u5E93\uFF0C\u907F\u514D\u8986\u76D6\u5176\u4ED6\u9879\u76EE");
-      return { branch, commit, tree, index: index?.sha || null, shots: root.tree.some((x) => x.path === "yingcang-shots.yc"), sizeKB: repo.size || 0, repoId: repo.id };
+      const index2 = root.tree.find((x) => x.path === "yingcang.json");
+      if (!index2 && root.tree.some((x) => !["README.md", "LICENSE", ".gitignore"].includes(x.path))) throw Error("\u8BF7\u4F7F\u7528\u4EC5\u542B README \u7684\u72EC\u7ACB\u79C1\u6709\u4ED3\u5E93\uFF0C\u907F\u514D\u8986\u76D6\u5176\u4ED6\u9879\u76EE");
+      return { branch, commit, tree, index: index2?.sha || null, shots: root.tree.some((x) => x.path === "yingcang-shots.yc"), sizeKB: repo.size || 0, repoId: repo.id };
     }
     async read(head, path) {
       return this.call("/contents/" + path + "?ref=" + head.commit, { raw: true });
@@ -216,8 +216,8 @@ dialog::backdrop{background:#071c1ba3}
     ["\u77E5\u8BC6\u5B66\u4E60", /人文|心理学|英语|单词|历史|学习|科普|地理|哲学|教学|数学|物理|科学|教育|science|history|lesson/i],
     ["\u5F71\u89C6\u52A8\u6F2B", /电影|纪录片|番剧|动漫|动画|预告片|影视|anime|trailer|movie|film/i],
     ["\u79D1\u6280\u6570\u7801", /手机|硬件|评测|数码|显卡|苹果发布会|笔记本|电脑|iphone|macbook/i],
-    ["\u6E38\u620F", /游戏|实况|速通|攻略|通关|原神|黑神话|游戏解说|gameplay|minecraft|gaming/i],
-    ["\u65E5\u5E38\u751F\u6D3B", /旅行|探店|美食|健身|旅行|烹饪|减脂|做饭|vlog|travel|cooking|workout/i]
+    ["\u6E38\u620F", /游戏|实况|速通|通关|原神|黑神话|游戏解说|gameplay|minecraft|gaming/i],
+    ["\u65E5\u5E38\u751F\u6D3B", /旅行|自由行|旅游|自驾游|行程规划|探店|美食|健身|烹饪|减脂|做饭|vlog|travel|cooking|workout/i]
   ];
   var defaults = rules.map((r) => r[0]);
   function identify(raw) {
@@ -239,13 +239,22 @@ dialog::backdrop{background:#071c1ba3}
       if (!v || !Number.isInteger(p) || p < 1 || p > 1e5) return null;
       return { id: "bili:" + v + ":" + p, site: "B\u7AD9", url: "https://www.bilibili.com/video/" + v + "/" + (p > 1 ? "?p=" + p : ""), video: v, p };
     }
+    if (/(^|\.)(?:douyin|iesdouyin)\.com$/.test(u.hostname)) {
+      const m = u.pathname.match(/^\/(?:share\/)?(video|note|slides)\/(\d{15,22})\/?$/i);
+      const modal = u.searchParams.get("modal_id");
+      const v = m?.[2] || (/^\d{15,22}$/.test(modal || "") ? modal : "");
+      if (!v) return null;
+      const kind = m && /^(?:note|slides)$/i.test(m[1]) ? "note" : "video";
+      return { id: "dy:" + v, site: "\u6296\u97F3", url: "https://www.douyin.com/" + kind + "/" + v, video: v };
+    }
     return null;
   }
   function resume(row, t = row.time) {
     const url = new URL(row.url);
-    if (t > 0) url.searchParams.set("t", Math.floor(t) + (row.site === "B\u7AD9" ? "" : "s"));
+    if (t > 0 && row.site !== "\u6296\u97F3") url.searchParams.set("t", Math.floor(t) + (row.site === "B\u7AD9" ? "" : "s"));
     return url.href;
   }
+  var localPatterns = new Map(rules);
   function clock(s) {
     return [Math.floor(s / 3600), Math.floor(s / 60) % 60, Math.floor(s) % 60].slice(s >= 3600 ? 0 : 1).map((n) => String(n).padStart(2, "0")).join(":");
   }
@@ -301,14 +310,14 @@ dialog::backdrop{background:#071c1ba3}
     const src = identify(row.url);
     if (!src || src.id !== row.id) throw Error("\u65E0\u6548\u7684\u89C6\u9891\u6807\u8BC6\uFF0C\u5DF2\u6682\u505C\u540C\u6B65");
     const num = (v) => Number.isFinite(v) && v >= 0 ? v : 0;
-    const list = (a) => Array.isArray(a) ? a.filter((v) => typeof v === "string") : [];
+    const list2 = (a) => Array.isArray(a) ? a.filter((v) => typeof v === "string") : [];
     const str = (v) => typeof v === "string" ? v : "";
     return {
       ...src,
       title: str(row.title),
       author: str(row.author),
       desc: str(row.desc),
-      words: list(row.words),
+      words: list2(row.words),
       time: num(row.time),
       duration: num(row.duration),
       at: num(row.at),
@@ -317,7 +326,7 @@ dialog::backdrop{background:#071c1ba3}
       later: !!row.later,
       linkOnly: !!row.linkOnly,
       folder: str(row.folder) || inbox,
-      tags: list(row.tags),
+      tags: list2(row.tags),
       via: str(row.via),
       lang: str(row.lang),
       note: str(row.note)
@@ -325,7 +334,7 @@ dialog::backdrop{background:#071c1ba3}
   }
   function validateRow(row) {
     const id = row?.id;
-    if (!/^(?:yt:[\w-]{11}|bili:(?:BV[A-Za-z0-9]{10}|av\d{1,14}):[1-9]\d{0,5})$/i.test(id)) throw Error("\u4E91\u7AEF\u6761\u76EE\u6807\u8BC6\u5F02\u5E38");
+    if (!/^(?:yt:[\w-]{11}|bili:(?:BV[A-Za-z0-9]{10}|av\d{1,14}):[1-9]\d{0,5}|dy:\d{15,22})$/i.test(id)) throw Error("\u4E91\u7AEF\u6761\u76EE\u6807\u8BC6\u5F02\u5E38");
     if (Number.isSafeInteger(row.removed) && row.removed > 0) return { id, removed: row.removed };
     const data = project(row);
     for (const k of ["cover", "subs"]) if (row[k]) {
@@ -341,7 +350,15 @@ dialog::backdrop{background:#071c1ba3}
   var packPath = (p) => "yc-data/media/" + p.slice(0, 2) + "/" + p + ".yc";
   var bucketPath = (k) => "yc-data/items/" + k + ".yc";
   var keys = (o) => Object.keys(o).sort();
-  var fields = (rows, k) => keys(rows).filter((id) => slot(id) === k).map((id) => rows[id]);
+  function groupRows(rows) {
+    const groups = /* @__PURE__ */ new Map();
+    for (const id of keys(rows)) {
+      const k = slot(id);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(rows[id]);
+    }
+    return groups;
+  }
   var safeguard = (msg) => {
     throw Error(msg || "\u4E91\u7AEF\u7D22\u5F15\u635F\u574F\uFF0C\u5DF2\u505C\u6B62\u540C\u6B65");
   };
@@ -362,20 +379,25 @@ dialog::backdrop{background:#071c1ba3}
     const manifest = await open(key, entry, header.body);
     if (!Array.isArray(manifest.folders) || !manifest.folders.every((f) => typeof f === "string" && f.length <= 40) || !manifest.rev) safeguard();
     const rows = {};
+    let cached;
     for (const k of keys(manifest.rev)) {
       const ref = manifest.rev[k];
       if (!/^[0-3][0-9a-f]$/.test(k) || !/^[0-9a-f-]{36}$/.test(ref)) safeguard();
       const path = bucketPath(k);
-      const list = base?.rev[k] === ref ? fields(base.rows, k) : await open(key, path + ref, await api.read(head, path));
-      if (!Array.isArray(list)) safeguard();
-      for (const r of list) {
+      let list2;
+      if (base?.rev[k] === ref) {
+        cached ??= groupRows(base.rows);
+        list2 = cached.get(k) ?? [];
+      } else list2 = await open(key, path + ref, await api.read(head, path));
+      if (!Array.isArray(list2)) safeguard();
+      for (const r of list2) {
         const item = validateRow(r);
         if (slot(item.id) !== k || rows[item.id]) safeguard();
         rows[item.id] = item;
       }
     }
-    if (base && keys(base.rows).some((id) => !rows[id])) safeguard("\u4E91\u7AEF\u5386\u53F2\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u5148\u68C0\u67E5\u662F\u5426\u56DE\u9000\u8FC7\u4ED3\u5E93\u3002");
-    return { v, key, salt, rows, rev: manifest.rev, folders: manifest.folders };
+    if (base && Object.keys(base.rows).some((id) => !rows[id])) safeguard("\u4E91\u7AEF\u5386\u53F2\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u5148\u68C0\u67E5\u662F\u5426\u56DE\u9000\u8FC7\u4ED3\u5E93\u3002");
+    return { v, key, salt, rows, rev: manifest.rev, folders: manifest.folders, rules: manifest.rules };
   }
   var shotIndex = "yingcang-shots.yc";
   var valid = (id) => typeof id === "string" && /^[a-zA-Z0-9_-]{43}$/.test(id);
@@ -394,11 +416,79 @@ dialog::backdrop{background:#071c1ba3}
     return jpeg;
   }
   async function readShots(api, head, key) {
-    const list = head.shots ? await open(key, shotIndex, await api.read(head, shotIndex)) : [];
-    if (!Array.isArray(list)) throw Error("\u622A\u56FE\u7D22\u5F15\u5F02\u5E38");
-    const items = new Map(list.map(validateShot).map((v) => [v.id, v]));
-    if (items.size !== list.length) throw Error("\u622A\u56FE\u7D22\u5F15\u91CD\u590D");
+    const list2 = head.shots ? await open(key, shotIndex, await api.read(head, shotIndex)) : [];
+    if (!Array.isArray(list2)) throw Error("\u622A\u56FE\u7D22\u5F15\u5F02\u5E38");
+    const items = new Map(list2.map(validateShot).map((v) => [v.id, v]));
+    if (items.size !== list2.length) throw Error("\u622A\u56FE\u7D22\u5F15\u91CD\u590D");
     return items;
+  }
+
+  // ../extension/discovery.js
+  var indexed = /* @__PURE__ */ new WeakMap();
+  var norm = (value) => String(value ?? "").normalize("NFKC").trim().toLowerCase();
+  var list = (value) => Array.isArray(value) ? value : value ? [value] : [];
+  var equalList = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+  var aliases = /* @__PURE__ */ new Map([
+    ["\u54D4\u54E9\u54D4\u54E9", "b\u7AD9"],
+    ["bilibili", "b\u7AD9"],
+    ["\u54D4\u7AD9", "b\u7AD9"],
+    ["\u6CB9\u7BA1", "youtube"],
+    ["yt", "youtube"],
+    ["douyin", "\u6296\u97F3"],
+    ["dy", "\u6296\u97F3"]
+  ]);
+  var canonical = (name) => aliases.get(name) || name;
+  var platforms = /* @__PURE__ */ new Set(["b\u7AD9", "youtube", "\u5FAE\u535A", "\u77E5\u4E4E", "\u6296\u97F3", "\u5C0F\u7EA2\u4E66", "\u5FAE\u4FE1", "\u5FEB\u624B", "\u8C46\u74E3"]);
+  var shot = (r) => !!r.shot || !r.site && typeof r.text === "string" && !r.video && !r.url;
+  var label = (t) => norm(t).replace(/^#+/, "");
+  function index(r) {
+    const tags = list(r.tags), words = list(r.words), old = indexed.get(r);
+    if (old && old.title === r.title && old.author === r.author && old.folder === r.folder && old.note === r.note && old.body === r.text && old.desc === r.desc && old.source === (r.platform || r.site) && old.label === r.label && equalList(tags, old.tags) && equalList(words, old.words)) return old;
+    const { title, author, folder, note, desc } = r, body = r.text, source = r.platform || r.site;
+    const text2 = norm([title, author, note, body, desc, tags.join(" "), folder, source, words.join(" "), r.label].join(" "));
+    const entry2 = { title, author, folder, note, body, desc, source, label: r.label, tags: tags.slice(), words: words.slice(), text: text2 };
+    if (text2.length <= 32768) indexed.set(r, entry2);
+    return entry2;
+  }
+  function makeMatcher(query) {
+    const raw = norm(query);
+    if (!raw) return () => true;
+    if (/^"[^"]+"$|^“[^”]+”$/.test(raw)) return (r) => index(r).text.includes(raw.slice(1, -1));
+    const split = (s) => s.match(/"[^"]+"|“[^”]+”|[^\s，,、;；]+/g) || [];
+    const source = split(raw).map((token) => {
+      if (!token || token.startsWith("#") || token.includes(":")) return token;
+      return token.replace(/^(?:请|帮我|给我|我要|我想|想要|麻烦)*(?:找一下|搜一下|找找|搜索|找出|查找|找|搜)/, "").replace(/^(?:我|之前|上次|以前|刚才|先前|曾经|收藏过|收藏了|收藏|保存过|保存|存过|存下|的那个|的那条|的那张|那个|那条|那张|关于|介绍|讲解|讲了|讲的|讲)+/, "").replace(/^的(?=.{2})/, "").replace(/^(哔哩哔哩|b站|bilibili|youtube|油管|微博|知乎|小红书|抖音)(?:上|里)?(?:的)?(?:那个|那条|那张)?(?:讲解|讲|关于|介绍)?/, "$1 ").replace(/的(视频|截图|图片|影片)(?:[？?。!])?$/, " $1").replace(/^(.+)的$/, "$1").trim() || token;
+    }).join(" ");
+    const terms = [], tags = [], sites = [], fields = [];
+    let type = "";
+    for (const token of split(source)) {
+      if (/^"[^"]+"$|^“[^”]+”$/.test(token)) {
+        terms.push(token.slice(1, -1));
+        continue;
+      }
+      const m = token.match(/^(来源|平台|作者|分类|主题|标签|label|tag):(.+)$/);
+      if (m) {
+        const [, k, v] = m;
+        if (k === "\u5E73\u53F0" || k === "\u6765\u6E90") sites.push(canonical(v));
+        else if (k === "\u6807\u7B7E" || k === "label" || k === "tag") tags.push(label(v));
+        else fields.push([k === "\u4F5C\u8005" ? "author" : "folder", v]);
+      } else if (token.startsWith("#") && token.length > 1) tags.push(label(token));
+      else if (platforms.has(canonical(token))) sites.push(canonical(token));
+      else if (token === "\u89C6\u9891" || token === "\u5F71\u7247") type = "video";
+      else if (token === "\u622A\u56FE" || token === "\u56FE\u7247") type = "shot";
+      else terms.push(token);
+    }
+    if (!terms.length && !type && !sites.length && !tags.length && !fields.length) terms.push(raw);
+    return (r) => {
+      if (type && shot(r) !== (type === "shot")) return false;
+      if (sites.length && !sites.includes(canonical(norm(r.platform || r.site)))) return false;
+      if (fields.length && !fields.every(([key, value]) => norm(r[key]).includes(value))) return false;
+      if (tags.length && !tags.every((t) => list(r.tags).some((v) => label(v) === t) || !!r.label && label(r.label) === t)) return false;
+      if (!terms.length) return true;
+      const { text: text2 } = index(r);
+      if (source !== raw && !sites.length && !type && !tags.length && !fields.length && text2.includes(raw)) return true;
+      return terms.every((t) => text2.includes(t));
+    };
   }
 
   // viewer.js
@@ -409,16 +499,27 @@ dialog::backdrop{background:#071c1ba3}
     e.className = cls;
     return e;
   };
-  var date = (n) => new Date(n).toLocaleDateString("zh-CN");
+  var day = new Intl.DateTimeFormat("zh-CN");
+  var date = (n) => Number.isFinite(n) && Math.abs(n) <= 864e13 ? day.format(n) : "\u65E5\u671F\u672A\u77E5";
   var modes = [...document.querySelectorAll("[data-mode]")];
+  var pageSize = 24;
   var session = null;
+  var client = null;
   var version = 0;
   var mode = "all";
   var tagFilter = "";
-  var limit = 24;
   var expiry;
+  var queryFrame;
+  var ViewerGithub = class extends Github {
+    async call(...args) {
+      if (this !== client) throw Error("\u6536\u85CF\u5E93\u5DF2\u9501\u5B9A");
+      const data = await super.call(...args);
+      if (this !== client) throw Error("\u6536\u85CF\u5E93\u5DF2\u9501\u5B9A");
+      return data;
+    }
+  };
   var covers = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) {
+    for (const e of entries) if (e.isIntersecting && e.target.isConnected) {
       covers.unobserve(e.target);
       e.target.load();
     }
@@ -428,13 +529,26 @@ dialog::backdrop{background:#071c1ba3}
     $("content").replaceChildren();
     $("title").textContent = "";
   }
+  function clearView() {
+    cancelAnimationFrame(queryFrame);
+    closeDetail();
+    covers.disconnect();
+    $("cards").replaceChildren();
+    $("more").hidden = true;
+    if (session) {
+      session.rows = session.scope = session.results = [];
+      session.key = session.salt = null;
+      session.packs.clear();
+      session.pending.clear();
+      session = null;
+    }
+  }
   function lock() {
     version++;
     clearTimeout(expiry);
-    closeDetail();
-    covers.disconnect();
-    session = null;
-    $("cards").replaceChildren();
+    clearView();
+    if (client) client.token = "";
+    client = null;
     $("query").value = "";
     $("topic").replaceChildren();
     $("platform").replaceChildren();
@@ -448,7 +562,6 @@ dialog::backdrop{background:#071c1ba3}
     $("enter").textContent = "\u89E3\u9501\u6536\u85CF";
     mode = "all";
     tagFilter = "";
-    limit = 24;
     window.scrollTo(0, 0);
   }
   function active() {
@@ -480,24 +593,36 @@ dialog::backdrop{background:#071c1ba3}
     try {
       const token = $("token").value.trim();
       if (!current && !/^github_pat_[a-zA-Z0-9_]+$/.test(token)) throw Error("\u8BF7\u586B\u5199 GitHub \u7EC6\u7C92\u5EA6\u8BBF\u95EE\u4EE4\u724C");
-      const api = current?.api || new Github(await resolveRepository($("repo").value, token), token, true);
+      const repo = current?.api.repo || await resolveRepository($("repo").value, token);
       if (ticket !== version) return;
+      const api = client = current?.api || new ViewerGithub(repo, token, true);
       const head = await api.head();
+      if (ticket !== version) return;
       if (!head.index) throw Error("\u4ED3\u5E93\u5DF2\u8FDE\u63A5\uFF0C\u6682\u65F6\u6CA1\u6709\u4E91\u7AEF\u6536\u85CF\u3002\u8BF7\u5728\u6620\u85CF\u6216\u62FE\u5B57\u5148\u5B8C\u6210\u4E00\u6B21\u540C\u6B65\u3002");
       if (current && head.repoId !== current.head.repoId) throw Error("\u4ED3\u5E93\u5DF2\u53D8\u66F4\uFF0C\u8BF7\u91CD\u65B0\u89E3\u9501");
-      const auth = current ? { key: current.key, salt: current.salt } : { pass: $("pass").value };
-      const state = await cloudState(api, head, auth, null);
-      const rows = Object.values(state.rows).filter((r) => !r.deleted && !r.removed).map((r) => ({ ...r, platform: r.site }));
-      const photos = await readShots(api, head, state.key);
-      for (const r of photos.values()) rows.push({ ...r, shot: true });
-      if (ticket !== version) return;
-      session = { api, head, key: state.key, salt: state.salt, rows: rows.sort((a, b) => b.at - a.at), packs: /* @__PURE__ */ new Map() };
+      if (current && head.commit && head.commit === current.head.commit) {
+        showCount();
+      } else {
+        const auth = current ? { key: current.key, salt: current.salt } : { pass: $("pass").value };
+        const state = await cloudState(api, head, auth, null);
+        if (ticket !== version) return;
+        const photos = await readShots(api, head, state.key);
+        if (ticket !== version) return;
+        const rows = Object.values(state.rows).filter((r) => !r.deleted && !r.removed);
+        for (const r of rows) r.platform = r.site;
+        for (const r of photos.values()) {
+          r.shot = true;
+          rows.push(r);
+        }
+        clearView();
+        session = { api, head, key: state.key, salt: state.salt, rows: rows.sort((a, b) => b.at - a.at), packs: /* @__PURE__ */ new Map(), pending: /* @__PURE__ */ new Map() };
+        render();
+      }
       $("token").value = $("pass").value = "";
       $("gate").hidden = true;
       $("actions").hidden = $("library").hidden = false;
       $("origin").textContent = api.repo + " \xB7 \u53EA\u8BFB \xB7 " + (/* @__PURE__ */ new Date()).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" }) + " \u66F4\u65B0";
       active();
-      render();
       if (!current) window.scrollTo(0, 0);
     } catch (e) {
       if (ticket !== version) return;
@@ -506,9 +631,12 @@ dialog::backdrop{background:#071c1ba3}
         $("pass").focus();
       }
       const message = e instanceof SyntaxError ? "\u4ED3\u5E93\u7D22\u5F15\u65E0\u6CD5\u89E3\u6790\uFF0C\u8BF7\u68C0\u67E5\u540C\u6B65\u72B6\u6001\u3002" : e.message;
-      if (current) {
+      if (current || session) {
         lock();
-        $("repo").value = current.api.repo;
+        if (current) $("repo").value = current.api.repo;
+      } else if (client) {
+        client.token = "";
+        client = null;
       }
       $("msg").textContent = message;
     } finally {
@@ -518,16 +646,29 @@ dialog::backdrop{background:#071c1ba3}
       }
     }
   }
-  async function media(s, { p, h }) {
-    const path = packPath(p);
-    if (!s.packs.has(p)) {
-      if (s.packs.size >= 8) s.packs.delete(s.packs.keys().next().value);
-      s.packs.set(p, s.api.read(s.head, path).then((data2) => open(s.key, path, data2)).catch((e) => {
-        s.packs.delete(p);
-        throw e;
-      }));
+  async function readPack(s, p) {
+    if (s.packs.has(p)) {
+      const pack = s.packs.get(p);
+      s.packs.delete(p);
+      s.packs.set(p, pack);
+      return pack;
     }
-    const data = (await s.packs.get(p))[h];
+    if (s.pending.has(p)) return s.pending.get(p);
+    const path = packPath(p);
+    const pending = s.api.read(s.head, path).then((data) => open(s.key, path, data));
+    s.pending.set(p, pending);
+    try {
+      const pack = await pending;
+      if (session !== s) throw Error("\u6536\u85CF\u5E93\u5DF2\u9501\u5B9A");
+      if (s.packs.size >= 8) s.packs.delete(s.packs.keys().next().value);
+      s.packs.set(p, pack);
+      return pack;
+    } finally {
+      s.pending.delete(p);
+    }
+  }
+  async function media(s, { p, h }) {
+    const data = (await readPack(s, p))[h];
     if (typeof data !== "string" || await hash(bytes(data)) !== h) throw Error("\u9644\u4EF6\u6821\u9A8C\u5931\u8D25");
     return data;
   }
@@ -544,11 +685,11 @@ dialog::backdrop{background:#071c1ba3}
       img.src = "data:image/jpeg;base64," + jpeg;
       box.replaceChildren(img);
     } catch (e) {
-      box.textContent = e.message;
+      if (s === session && box.isConnected) box.textContent = e.message;
     }
   }
-  function link(r, label, time = r.time) {
-    const a = node("a", label, "primary");
+  function link(r, label2, time = r.time) {
+    const a = node("a", label2, "primary");
     a.href = resume(r, time);
     a.target = "_blank";
     a.rel = "noreferrer noopener";
@@ -564,9 +705,7 @@ dialog::backdrop{background:#071c1ba3}
         const b = node("button", "#" + t, "tagPill");
         b.onclick = () => {
           closeDetail();
-          tagFilter = t;
-          limit = 24;
-          render();
+          selectTag(t);
         };
         row.append(b);
       }
@@ -593,18 +732,18 @@ dialog::backdrop{background:#071c1ba3}
       if (r.note) body.append(node("h3", "\u7B14\u8BB0"), node("p", r.note));
       if (r.desc) body.append(node("p", r.desc));
       if (r.subs) {
-        const box = node("details"), list = node("div");
-        box.append(node("summary", "\u67E5\u770B\u5B57\u5E55"), list);
+        const box = node("details"), list2 = node("div");
+        box.append(node("summary", "\u67E5\u770B\u5B57\u5E55"), list2);
         body.append(box);
         box.ontoggle = async () => {
-          if (!box.open || list.childNodes.length) return;
-          list.textContent = "\u8BFB\u53D6\u4E2D\u2026";
+          if (!box.open || list2.childNodes.length) return;
+          list2.textContent = "\u8BFB\u53D6\u4E2D\u2026";
           try {
             let more = function() {
               for (const row of subs.slice(n, n + 150)) {
                 const t = Number(row.start) || 0, a = link(r, clock(t) + "\u3000" + row.text, t);
                 a.className = "line";
-                list.append(a);
+                list2.append(a);
               }
               n += 150;
               if (n < subs.length) {
@@ -613,17 +752,17 @@ dialog::backdrop{background:#071c1ba3}
                   b.remove();
                   more();
                 };
-                list.append(b);
+                list2.append(b);
               }
             };
             const subs = JSON.parse(new TextDecoder().decode(bytes(await media(s, r.subs))));
             if (!box.isConnected || session !== s) return;
             if (!Array.isArray(subs)) throw Error("\u5B57\u5E55\u683C\u5F0F\u5F02\u5E38");
-            list.replaceChildren();
+            list2.replaceChildren();
             let n = 0;
             more();
           } catch (e) {
-            list.textContent = e.message;
+            list2.textContent = e.message;
           }
         };
       }
@@ -640,13 +779,12 @@ dialog::backdrop{background:#071c1ba3}
   }
   function render() {
     if (!session) return;
-    covers.disconnect();
     for (const b of modes) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
-    const rows = session.rows.filter((r) => mode === "all" || (r.shot ? "shots" : "videos") === mode);
+    const rows = mode === "all" ? session.rows : session.rows.filter((r) => (r.shot ? "shots" : "videos") === mode);
     const p = choices("platform", "\u5168\u90E8\u6765\u6E90", rows.map((r) => r.platform));
-    const scoped = rows.filter((r) => !p || p === r.platform);
+    const scoped = p ? rows.filter((r) => p === r.platform) : rows;
     const f = choices("topic", "\u5168\u90E8\u5206\u7C7B", scoped.map((r) => r.folder));
-    const inFolder = scoped.filter((r) => !f || f === r.folder);
+    const inFolder = session.scope = f ? scoped.filter((r) => f === r.folder) : scoped;
     const tagCounts = /* @__PURE__ */ new Map();
     for (const r of inFolder) if (Array.isArray(r.tags)) {
       for (const t of r.tags) if (t) tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
@@ -661,19 +799,40 @@ dialog::backdrop{background:#071c1ba3}
         const b = node("button", name ? "#" + name + " " + n : "\u5168\u90E8\u6807\u7B7E", "tagPill");
         b.dataset.tag = name;
         b.setAttribute("aria-pressed", String(name === tagFilter));
-        b.onclick = () => {
-          tagFilter = name;
-          limit = 24;
-          render();
-        };
+        b.onclick = () => selectTag(name);
         tagBar.append(b);
       }
     } else tagBar.hidden = true;
-    const q = $("query").value.trim().toLowerCase();
-    const results = inFolder.filter((r) => (!tagFilter || Array.isArray(r.tags) && r.tags.includes(tagFilter)) && (!q || [r.title, r.author, r.note, r.text, r.desc, r.tags, r.folder, r.platform].join(" ").toLowerCase().includes(q)));
-    $("state").textContent = results.length ? results.length + " \u6761\u6536\u85CF \xB7 \u6700\u8FD1\u4F18\u5148" : session.rows.length ? "\u6CA1\u6709\u5339\u914D\u7684\u6536\u85CF" : "\u4E91\u7AEF\u8FD8\u6CA1\u6709\u6536\u85CF";
-    $("cards").replaceChildren();
-    for (const r of results.slice(0, limit)) {
+    search();
+  }
+  function selectTag(name) {
+    if (!session) return;
+    tagFilter = name;
+    for (const b of $("tagBar").children) b.setAttribute("aria-pressed", String(b.dataset.tag === name));
+    search();
+  }
+  function showCount() {
+    const n = session.results.length;
+    $("state").textContent = n ? n + " \u6761\u6536\u85CF \xB7 \u6700\u8FD1\u4F18\u5148" : session.rows.length ? "\u6CA1\u6709\u5339\u914D\u7684\u6536\u85CF" : "\u4E91\u7AEF\u8FD8\u6CA1\u6709\u6536\u85CF";
+  }
+  function search() {
+    cancelAnimationFrame(queryFrame);
+    if (!session) return;
+    const q = $("query").value.trim(), match = makeMatcher(q), { scope, results: previous } = session;
+    const results = session.results = !tagFilter && !q ? scope : scope.filter((r) => (!tagFilter || r.tags?.includes(tagFilter)) && match(r));
+    showCount();
+    const cards = $("cards"), n = Math.min(results.length, pageSize);
+    $("more").hidden = results.length <= n;
+    if (previous && cards.childElementCount === n && results.slice(0, n).every((r, i) => r === previous[i])) return;
+    covers.disconnect();
+    cards.replaceChildren();
+    appendPage();
+  }
+  function appendPage() {
+    if (!session) return;
+    const { results } = session, cards = $("cards"), start = cards.childElementCount;
+    const batch = document.createDocumentFragment();
+    for (const r of results.slice(start, start + pageSize)) {
       const b = node("button", "", r.shot ? "card shot" : "card");
       if (!r.shot) {
         const thumb = node("div", r.cover ? "\u52A0\u8F7D\u4E2D\u2026" : r.site, "cover");
@@ -693,22 +852,20 @@ dialog::backdrop{background:#071c1ba3}
       if (snippet) b.append(node("span", snippet.slice(0, 160), "snippet"));
       b.append(node("small", date(r.at) + (r.subs ? "\u3000\xB7\u3000\u542B\u5B57\u5E55" : "")));
       b.onclick = () => detail(r);
-      $("cards").append(b);
+      batch.append(b);
     }
-    $("more").hidden = results.length <= limit;
+    cards.append(batch);
+    $("more").hidden = results.length <= cards.childElementCount;
   }
   for (const b of modes) b.onclick = () => {
     mode = b.dataset.mode;
-    limit = 24;
     render();
   };
-  $("query").oninput = $("platform").onchange = $("topic").onchange = () => {
-    limit = 24;
-    render();
+  $("query").oncompositionend = $("query").oninput = (e) => {
+    cancelAnimationFrame(queryFrame);
+    if (!e.isComposing) queryFrame = requestAnimationFrame(search);
   };
-  $("more").onclick = () => {
-    limit += 24;
-    render();
-  };
+  $("platform").onchange = $("topic").onchange = render;
+  $("more").onclick = appendPage;
 })();
 </script></body></html>
